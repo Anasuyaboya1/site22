@@ -1,320 +1,271 @@
-import React, { useState } from "react";
-import contactVideo from "../assets/contact.mp4"; 
-import contact1 from "../assets/contact1.jpg";
-import contact2 from "../assets/contact2.jpg";
-import contact3 from "../assets/contact3.webp";
-import faqImage from "../assets/faq.jpg";
-const faqs = [
-  {
-    question: "How do I get started with your services?",
-    answer: "Simply reach out to our team through the contact form or call us directly — we’ll guide you through every step.",
-  },
-  {
-    question: "What types of businesses do you work with?",
-    answer: "We partner with startups, SMEs, and enterprises across various industries.",
-  },
-  {
-    question: "Do you provide custom solutions?",
-    answer: "Yes, we tailor our services to meet your specific goals and challenges.",
-  },
-  {
-    question: "How quickly can you respond to urgent matters?",
-    answer: "Our team is available for priority support, ensuring quick response times when you need us most.",
-  },
-  {
-    question: "What makes your company different?",
-    answer: "We combine deep expertise with personalized service, delivering results you can trust.",
-  },
-];
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import backgroudvedio from "../assets/contactus vedio.mp4";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  MessageSquare,
+  Send,
+  Building2,
+  Users,
+  ChevronDown,
+  Linkedin,
+  Instagram,
+  Facebook
+} from "lucide-react";
 
+const ContactUs = () => {
+  // ✅ Theme state
+  const [theme, setTheme] = useState("light");
 
-
-const cards = [
-  {
-    img: contact1,
-    title: "Visit Us",
-    text: "123 Business Street, Suite 100, YourCity",
-  },
-  {
-    img: contact2,
-    title: "Email Us",
-    text: "stackly.com",
-  },
-  {
-    img: contact3,
-    title: "Customer Care",
-    text: "+1 (800) 123-4567",
-  },
-];
-
-export default function ContactHero() {
-  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const toggleFAQ = (index) => {
-    console.log('Toggling FAQ index:', index, 'Current openIndex:', openIndex);
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  // Theme state synced with Header (live update)
-  const [theme, setTheme] = React.useState('light');
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedTheme = localStorage.getItem('theme') || 'light';
+ React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const storedTheme = localStorage.getItem("theme") || "light";
       setTheme(storedTheme);
+
       const handleThemeChange = () => {
-        const newTheme = localStorage.getItem('theme') || 'light';
+        const newTheme = localStorage.getItem("theme") || "light";
         setTheme(newTheme);
       };
-      window.addEventListener('theme-changed', handleThemeChange);
-      window.addEventListener('storage', handleThemeChange);
+
+      window.addEventListener("theme-changed", handleThemeChange);
+      window.addEventListener("storage", handleThemeChange);
+
       return () => {
-        window.removeEventListener('theme-changed', handleThemeChange);
-        window.removeEventListener('storage', handleThemeChange);
+        window.removeEventListener("theme-changed", handleThemeChange);
+        window.removeEventListener("storage", handleThemeChange);
       };
     }
   }, []);
 
+  const toggleTheme = () => {
+    setTheme(theme === "light" ? "dark" : "light");
+  };
+
+  // ✅ FAQ state
+  const [openFAQ, setOpenFAQ] = useState(null);
+
+  const faqs = [
+    {
+      question: "How can I schedule a property visit?",
+      answer:
+        "You can book a visit through our contact form, call us, or WhatsApp directly. Our team will confirm your appointment within 24 hours."
+    },
+    {
+      question: "Do you assist with home loans?",
+      answer:
+        "Yes! We partner with leading banks to provide assistance with home loan approvals and documentation."
+    },
+    {
+      question: "Where are your offices located?",
+      answer:
+        "We have offices in multiple cities across India. Check the offices section for more details."
+    },
+    {
+      question: "Can I list my property with your agency?",
+      answer:
+        "Absolutely. Please contact our sales team, and we’ll guide you through the listing process."
+    }
+  ];
+
   return (
-    <div className={theme === 'dark' ? 'min-h-screen text-white' : 'min-h-screen  text-black'}>
-      {/* Hero Section */}
-      <section className={`relative h-screen flex items-center justify-center ${theme === 'dark' ? '' : ''}`}> 
-        {/* Background video */}
+    <div
+      className={`min-h-screen transition-colors duration-500 ${
+        theme === "dark" ? "bg-black text-white" : "bg-white text-black"
+      }`}
+    >
+       
+
+      {/* 1) HERO SECTION */}
+      <section className="relative w-full h-screen">
         <video
+          className="absolute top-0 left-0 w-full h-full object-cover"
+          src={backgroudvedio}
           autoPlay
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover -z-10"
-        >
-          <source src={contactVideo} type="video/mp4" />
-          Your browser does not support HTML5 video.
-        </video>
-
-        {/* Optional dark overlay for readability */}
-        <div className={theme === 'dark' ? 'absolute inset-0 bg-black/60 -z-10' : 'absolute inset-0 bg-black/40 -z-10'}></div>
-
-        {/* Content */}
-        <div className={`relative text-center px-4 max-w-2xl ${theme === 'dark' ? 'text-white' : 'text-white'}`}> 
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
-            Get in <span className="text-[#00bfff]">Touch</span> Today
-          </h1>
-          <p className="text-lg md:text-2xl font-light mb-6">
-            Building <span className="text-[#00bfff] font-semibold">solutions</span>, 
-            creating <span className="text-[#00bfff] font-semibold">success</span> — let's make it happen together.
-          </p>
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 flex items-center justify-center h-full">
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            className="text-5xl md:text-7xl font-extrabold text-white text-center drop-shadow-lg"
+          >
+            Contact Us
+          </motion.h1>
         </div>
       </section>
 
-      {/* Contact Cards Section */}
-      <section className={`py-16 ${theme === 'dark' ? 'bg-[#222]' : 'bg-[#00bfff]'}`}> 
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Section Heading */}
-        <h2 className={`text-3xl md:text-4xl font-bold text-center mb-12 ${theme === 'dark' ? 'text-[#00bfff]' : 'text-white'}`}> 
-          Meet Our Support Team
-        </h2>
-        {/* Cards Grid */}
-        <div className="grid gap-10 md:grid-cols-3">
-          {cards.map((card, index) => (
-            <div
-              key={index}
-              className={`${theme === 'dark' ? 'bg-[#181818] text-white' : 'bg-white text-black'} rounded-2xl shadow-md hover:shadow-xl transition text-center p-6`}
-            >
-              <img
-                src={card.img}
-                alt={card.title}
-                className="w-full h-56 object-cover rounded-xl mb-6"
-              />
-              <h3 className="text-xl font-bold mb-2" style={{ color: '#00bfff' }}>
-                {card.title}
-              </h3>
-              <p className={theme === 'dark' ? 'text-gray-200' : 'text-gray-600'}>{card.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-
-
-      <section className={`py-20 ${theme === 'dark' ? 'bg-[#181818]' : 'bg-[#e6f7ff]'}`}>
-      <div className="max-w-4xl mx-auto px-6">
-        {/* Small Heading */}
-        <p className="text-[#00bfff] font-semibold uppercase mb-2">
-          Get in Touch
-        </p>
-        {/* Main Heading */}
-        <h2 className={`text-3xl md:text-4xl font-extrabold mb-10 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}` }>
-          Need help? <span className="text-[#00bfff]">Let's get in touch</span>
-        </h2>
-
-        {/* Contact Form */}
-        <form
-          className={`${theme === 'dark' ? 'bg-[#222] text-white' : 'bg-white text-black'} rounded-2xl shadow-lg p-8 space-y-6`}
-          onSubmit={e => {
-            e.preventDefault();
-            setFormSubmitted(true);
-          }}
-        >
-          <div className="grid md:grid-cols-2 gap-6">
-            <input
-              type="text"
-              placeholder="First Name"
-              className={`border rounded-lg px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[#00bfff] ${theme === 'dark' ? 'border-gray-700 bg-[#181818] text-white' : 'border-gray-200 bg-white text-black'}`}
-            />
-            <input
-              type="text"
-              placeholder="Last Name"
-              className={`border rounded-lg px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[#00bfff] ${theme === 'dark' ? 'border-gray-700 bg-[#181818] text-white' : 'border-gray-200 bg-white text-black'}`}
-            />
-          </div>
-          <input
-            type="email"
-            placeholder="Email"
-            className={`border rounded-lg px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[#00bfff] ${theme === 'dark' ? 'border-gray-700 bg-[#181818] text-white' : 'border-gray-200 bg-white text-black'}`}
-          />
-          <input
-            type="tel"
-            placeholder="Phone"
-            className={`border rounded-lg px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[#00bfff] ${theme === 'dark' ? 'border-gray-700 bg-[#181818] text-white' : 'border-gray-200 bg-white text-black'}`}
-          />
-          <textarea
-            rows="5"
-            placeholder="Write a Message"
-            className={`border rounded-lg px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[#00bfff] ${theme === 'dark' ? 'border-gray-700 bg-[#181818] text-white' : 'border-gray-200 bg-white text-black'}`}
-          ></textarea>
-          <button
-            type="submit"
-            className="w-full bg-[#00bfff] text-white font-semibold py-3 rounded-lg hover:bg-[#00a6d6] transition"
-            disabled={formSubmitted}
+      {/* 2) QUICK CONTACT CARDS */}
+      <section className="py-20 px-6 md:px-20 grid md:grid-cols-4 gap-6 text-center">
+        {[
+          { icon: <Phone />, title: "Call Us", info: "+91 98765 43210" },
+          { icon: <Mail />, title: "Email", info: "info@realestate.com" },
+          { icon: <MessageSquare />, title: "WhatsApp", info: "+91 98765 43210" },
+          { icon: <MapPin />, title: "Visit", info: "Hyderabad, India" }
+        ].map((card, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.2 }}
+            className={`p-6 rounded-2xl shadow-lg transition-colors ${
+              theme === "dark" ? "bg-gray-800" : "bg-gray-100"
+            }`}
           >
-            {formSubmitted ? 'Submitted!' : 'Send Message'}
-          </button>
-          {formSubmitted && (
-            <div className="text-green-500 text-center font-semibold mt-4">Submitted successfully!</div>
-          )}
-        </form>
-      </div>
-    </section>
+            <div className="text-blue-600 dark:text-blue-400 flex justify-center mb-4">
+              {card.icon}
+            </div>
+            <h3 className="font-bold text-lg mb-2">{card.title}</h3>
+            <p>{card.info}</p>
+          </motion.div>
+        ))}
+      </section>
 
+      {/* 3) CONTACT FORM */}
+      <section className="py-20 px-6 md:px-20">
+        <div
+          className={`max-w-3xl mx-auto transition-colors ${
+            theme === "dark" ? "bg-black text-white" : "bg-white text-black"
+          }`}
+        >
+          <h2 className="text-3xl font-bold text-center mb-8">
+            Send Us a Message
+          </h2>
+          <form className="grid gap-6">
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="p-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700"
+            />
+            <input
+              type="email"
+              placeholder="Your Email"
+              className="p-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700"
+            />
+            <textarea
+              placeholder="Your Message"
+              rows="4"
+              className="p-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700"
+            ></textarea>
+            <button
+              type="submit"
+              className="px-6 py-3 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
+            >
+              Send <Send className="w-4 h-4" />
+            </button>
+          </form>
+        </div>
+      </section>
 
-      <section className={`py-20 ${theme === 'dark' ? 'bg-[#222]' : 'bg-[#00bfff]'}`}>
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Small heading */}
-        <p className="text-[#fff] font-semibold uppercase mb-2">
-          Location
-        </p>
-
-        {/* Main heading */}
-        <h2 className={`text-3xl md:text-4xl font-extrabold mb-10 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-          How to <span className="text-[#fff]">Reach</span> Our Location
-        </h2>
-
-        {/* Map embed */}
-        <div className="rounded-2xl overflow-hidden shadow-lg">
+      {/* 4) OFFICES & MAP */}
+      <section className="py-20 px-6 md:px-20">
+        <h2 className="text-3xl font-bold text-center mb-12">Our Offices</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="space-y-6">
+            <div className="flex items-start gap-4">
+              <Building2 className="text-blue-600 dark:text-blue-400 w-6 h-6" />
+              <div>
+                <h3 className="font-bold">Hyderabad</h3>
+                <p>Madhapur, HiTech City</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <Clock className="text-blue-600 dark:text-blue-400 w-6 h-6" />
+              <div>
+                <h3 className="font-bold">Office Hours</h3>
+                <p>Mon - Sat, 9:00 AM - 7:00 PM</p>
+              </div>
+            </div>
+          </div>
           <iframe
-            title="Company Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019826876137!2d-122.40081358468178!3d37.79361197975621!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064ebcc65e9%3A0x34b3b70f6a64a96f!2s456%20Market%20St%2C%20San%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1692225939182!5m2!1sen!2sus"
+            title="Google Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.19949928722!2d78.3826!3d17.4478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93c5a49d6f11%3A0x99d68b41b8c0f9a5!2sHitech%20City%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1616400830105!5m2!1sen!2sin"
             width="100%"
-            height="450"
-            style={{ border: 0 }}
+            height="300"
             allowFullScreen=""
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            className="rounded-2xl shadow-lg"
           ></iframe>
         </div>
-      </div>
-    </section>
+      </section>
 
-
-
-      <section className={`py-20 ${theme === 'dark' ? 'bg-[#181818]' : 'bg-[#e6f7ff]'}`}>
-      <div className="max-w-7xl mx-auto px-6 grid  md:grid-cols-2 gap-12 items-center">
-        {/* Left: Image and Heading */}
-        <div>
-          <p className="text-[#00bfff] font-semibold uppercase mb-2">
-            Frequently Asked Questions
-          </p>
-          <h2 className={`text-4xl md:text-5xl font-extrabold mb-8 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-            Got <span className="text-[#00bfff]">Questions?</span> We've Got Answers
-          </h2>
-          <img 
-            src={faqImage} 
-            alt="FAQ illustration" 
-            className="rounded-xl shadow-lg"
-            
-          />
-        </div>
-
-        {/* Right: Accordion */}
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div 
-              key={index} 
-              className={`${theme === 'dark' ? 'bg-[#222] border-gray-700' : 'bg-gray-50 border-gray-100'} rounded-xl shadow-sm border`}
+      {/* 5) TEAM */}
+      <section
+        className={`py-20 px-6 md:px-20 transition-colors ${
+          theme === "dark" ? "bg-gray-900" : "bg-gray-50"
+        }`}
+      >
+        <h2 className="text-3xl font-bold text-center mb-12">Meet Our Team</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            { name: "Rahul Sharma", role: "Sales Manager" },
+            { name: "Ananya Gupta", role: "Marketing Lead" },
+            { name: "Vikram Singh", role: "Customer Support" }
+          ].map((member, i) => (
+            <motion.div
+              key={i}
+              whileHover={{ scale: 1.05 }}
+              className={`p-6 rounded-2xl shadow-lg text-center transition-colors ${
+                theme === "dark" ? "bg-gray-800" : "bg-white"
+              }`}
             >
-              <button 
-                onClick={() => toggleFAQ(index)}
-                className={`w-full flex justify-between items-center p-6 text-left ${theme === 'dark' ? 'text-white' : ''}`}
+              <Users className="w-12 h-12 text-blue-600 dark:text-blue-400 mx-auto mb-4" />
+              <h3 className="font-bold">{member.name}</h3>
+              <p>{member.role}</p>
+              <div className="flex justify-center gap-3 mt-3 text-blue-600 dark:text-blue-400">
+                <Linkedin className="w-5 h-5 cursor-pointer" />
+                <Instagram className="w-5 h-5 cursor-pointer" />
+                <Facebook className="w-5 h-5 cursor-pointer" />
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6) FAQ */}
+      <section className="py-20 px-6 md:px-20">
+        <h2 className="text-3xl font-bold text-center mb-12">
+          Frequently Asked Questions
+        </h2>
+        <div className="max-w-3xl mx-auto">
+          {faqs.map((faq, i) => (
+            <div
+              key={i}
+              className="border-b border-gray-300 dark:border-gray-700 py-4"
+            >
+              <button
+                onClick={() => setOpenFAQ(openFAQ === i ? null : i)}
+                className="flex justify-between items-center w-full font-medium text-left"
               >
-                <span className={`font-semibold text-lg ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {faq.question}
-                </span>
-                <span className="text-[#00bfff] text-2xl">
-                  {openIndex === index ? "−" : "+"}
-                </span>
+                {faq.question}
+                <ChevronDown
+                  className={`w-5 h-5 transition-transform ${
+                    openFAQ === i ? "rotate-180" : ""
+                  }`}
+                />
               </button>
-              {openIndex === index && (
-                <div className={`px-6 pb-6 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-600'}`}>
+              {openFAQ === i && (
+                <motion.p
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="mt-2 text-gray-600 dark:text-gray-300"
+                >
                   {faq.answer}
-                </div>
+                </motion.p>
               )}
             </div>
           ))}
         </div>
-      </div>
-    </section>
-
-
-      <section className={`py-20 ${theme === 'dark' ? 'bg-[#222]' : 'bg-[#00bfff]'}`}>
-      <div className="max-w-4xl mx-auto text-center px-6">
-        {/* Heading */}
-        <h2 className={`text-4xl md:text-5xl font-extrabold mb-4 ${theme === 'dark' ? 'text-[#00bfff]' : 'text-gray-900'}`}>
-          Stay <span className="text-[#fff]">Updated</span>
-        </h2>
-        <p className={`text-lg mb-8 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-600'}`}>
-          Subscribe to our newsletter and never miss our latest news, updates, and special offers.
-        </p>
-
-        {/* Form */}
-        <form
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          onSubmit={e => {
-            e.preventDefault();
-            setNewsletterSubmitted(true);
-          }}
-        >
-          <input 
-            type="email" 
-            placeholder="Enter your email" 
-            className={`flex-1 px-6 py-4 rounded-xl border w-full sm:w-auto focus:outline-none focus:border-[#00bfff] ${theme === 'dark' ? 'border-gray-700 bg-[#181818] text-white' : 'border-gray-300 text-gray-800 bg-white'}`}
-            disabled={newsletterSubmitted}
-          />
-          <button 
-            type="submit" 
-            className="bg-[#000] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#00] transition duration-300 w-full sm:w-auto"
-            disabled={newsletterSubmitted}
-          >
-            {newsletterSubmitted ? 'Subscribed!' : 'Subscribe'}
-          </button>
-        </form>
-        {newsletterSubmitted && (
-          <div className="text-green-500 text-center font-semibold mt-4">Subscribed successfully!</div>
-        )}
-      </div>
-    </section>
-  
+      </section>
     </div>
   );
-}
+};
+
+export default ContactUs;

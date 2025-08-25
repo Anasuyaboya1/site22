@@ -1,96 +1,101 @@
 import React from "react";
-import blogHero from "../assets/blog.mp4";
-import { Brain, Code, BarChart3 } from "lucide-react";
-import blog1 from "../assets/blog1.jpeg";
-import blog2 from "../assets/blog2.webp";
-import blog3 from "../assets/blog3.avif";
-import { Link } from "react-router-dom";
-const categories = [
+import blogHero from "../assets/he5.mp4";
+import { motion } from "framer-motion";
+import image from "../assets/villa2.jpg";
+import image1 from "../assets/villa.jpg";
+import image2 from "../assets/villa3.jpg";
+// ✅ Sample Blog Data
+const latestBlogsDefault = [
   {
-    name: "AI & ML",
-    desc: "Discover the latest in artificial intelligence and machine learning.",
-    
+    title: "Top 10 Investment-Friendly Cities in 2025",
+    description: "Discover the best cities to invest in real estate this year and maximize your ROI.",
+    author: "John Realtor",
+    image: "https://example.com/images/investment-cities.jpg",
+    createdAt: "2025-08-20T10:00:00",
+    link: "#"
   },
   {
-    name: "Web Development",
-    desc: "Explore modern frameworks, tools, and best practices.",
-   
+    title: "How to Stage Your Home for Quick Sale",
+    description: "Learn effective home staging tips to sell your property faster and at the best price.",
+    author: "Sarah Homes",
+    image: "https://example.com/images/home-staging.jpg",
+    createdAt: "2025-08-18T14:30:00",
+    link: "#"
   },
   {
-    name: "Data Science",
-    desc: "Learn about data analytics, visualization, and insights.",
-    
-  },
-  {
-    name: "Business & Strategy",
-    desc: "Insights on innovation, startups, and digital transformation.",
-   
-  },
+    title: "Is 2025 the Right Year to Buy Property?",
+    description: "An in-depth analysis of the real estate market trends to help you make an informed decision.",
+    author: "Mark Realty",
+    image: "https://example.com/images/market-trends.jpg",
+    createdAt: "2025-08-15T09:15:00",
+    link: "#"
+  }
 ];
-  const features = [
-    {
-      title: "AI & Machine Learning",
-      description:
-        "Harness the power of AI and ML to automate processes, gain predictive insights, and build intelligent applications tailored to your business needs.",
-      image: blog1,
-      link: "/ai-ml",
-    },
-    {
-      title: "Web Development",
-      description:
-        "From responsive websites to scalable web apps, our development services ensure seamless user experiences and robust online presence.",
-      image: blog2,
-      link: "/web-development",
-    },
-    {
-      title: "Data Science",
-      description:
-        "Transform raw data into meaningful insights with advanced analytics, visualization, and data-driven strategies that boost decision-making.",
-      image: blog3,
-      link: "/data-science",
-    },
-  ];
+
+// ✅ Featured Article
+const featuredArticle = {
+  title: "Luxury Homes Market Boom in 2025",
+  description:
+    "Discover why the luxury real estate market is thriving this year and what it means for investors and homebuyers.",
+  author: "Emily Realtor",
+  image:
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1350&q=80",
+  createdAt: "2025-08-20T08:00:00",
+  link: "#",
+  readTime: "5 min read",
+  tag: "Luxury"
+};
+
+// ✅ Myths & Facts Data
+const mythsFacts = [
+  { myth: "You must have 20% down payment to buy a house.", fact: "Many lenders allow as little as 3-5% down payment." },
+  { myth: "Real estate always appreciates in value.", fact: "Markets fluctuate; research and timing matter." },
+  { myth: "The asking price is the final price.", fact: "Negotiations are common in real estate transactions." }
+];
+
+// ✅ Features for Service Comparison
+const features = [
+  "Property Listings",
+  "Virtual Tours",
+  "Agent Assistance",
+  "Home Valuation",
+  "Legal Support",
+  "Mortgage Assistance",
+  "Customer Support"
+];
+
 const services = [
-    {
-      name: "AI & ML",
-      features: ["Predictive Analytics", "Automation", "Chatbots", "Personalization"],
-    },
-    {
-      name: "Web Development",
-      features: ["Responsive Design", "SEO Friendly", "Modern Frameworks", "Performance Optimized"],
-    },
-    {
-      name: "Data Science",
-      features: ["Data Cleaning", "Visualization", "Dashboards", "Advanced Insights"],
-    },
-    {
-      name: "Business Strategy",
-      features: ["Market Research", "Growth Planning", "Digital Strategy", "Innovation Support"],
-    },
-  ];
+  { name: "Basic Plan", features: ["✔️", "—", "—", "✔️", "—", "—", "Email Only"] },
+  { name: "Premium Plan", features: ["✔️", "✔️", "✔️", "✔️", "✔️", "—", "24/7 Support"] },
+  { name: "Elite Plan", features: ["✔️", "✔️", "✔️", "✔️", "✔️", "✔️", "Priority Support"] }
+];
 
+const Blog = () => {
+  const [theme, setTheme] = React.useState("light");
+  const [latestBlogs, setLatestBlogs] = React.useState(latestBlogsDefault);
 
-export default function BlogHero() {
-  // Theme state synced with Header
-  const [theme, setTheme] = React.useState('light');
+  // ✅ Theme Sync
   React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedTheme = localStorage.getItem('theme') || 'light';
+    if (typeof window !== "undefined") {
+      const storedTheme = localStorage.getItem("theme") || "light";
       setTheme(storedTheme);
+
       const handleThemeChange = () => {
-        const newTheme = localStorage.getItem('theme') || 'light';
+        const newTheme = localStorage.getItem("theme") || "light";
         setTheme(newTheme);
       };
-      window.addEventListener('theme-changed', handleThemeChange);
-      window.addEventListener('storage', handleThemeChange);
+
+      window.addEventListener("theme-changed", handleThemeChange);
+      window.addEventListener("storage", handleThemeChange);
+
       return () => {
-        window.removeEventListener('theme-changed', handleThemeChange);
-        window.removeEventListener('storage', handleThemeChange);
+        window.removeEventListener("theme-changed", handleThemeChange);
+        window.removeEventListener("storage", handleThemeChange);
       };
     }
   }, []);
-  // Read blogs from localStorage
-  const [latestBlogs, setLatestBlogs] = React.useState([]);
+
+  // ✅ Load blogs from localStorage
   React.useEffect(() => {
     const stored = localStorage.getItem("blogs");
     if (stored) {
@@ -98,292 +103,330 @@ export default function BlogHero() {
     }
   }, []);
 
+  // ✅ Helper Classes
+  const textMain = theme === "dark" ? "text-white" : "text-gray-900";
+  const subText = theme === "dark" ? "text-gray-300" : "text-gray-700";
+  const cardBg = theme === "dark" ? "bg-[#1e1e1e]" : "bg-white";
+  const bgMain = theme === "dark" ? "bg-[#121212]" : "bg-[#f0faff]";
+
   return (
-    <div className={theme === 'dark' ? 'min-h-screen bg-black text-white' : 'min-h-screen bg-white text-black'}>
-      {/* Hero Section */}
-      <section className="relative w-full h-screen flex items-center justify-center" style={{ color: theme === 'dark' ? '#fff' : '#222' }}>
-        {/* Background Video */}
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          src={blogHero}
-          autoPlay
-          muted
-          loop
-        />
-
-        {/* Overlay */}
+    <div className={theme === "dark" ? "min-h-screen bg-black text-white" : "min-h-screen bg-white text-black"}>
+      {/* ================= HERO ================= */}
+      <section className="relative w-full h-screen flex items-center justify-center">
+        <video className="absolute inset-0 w-full h-full object-cover" src={blogHero} autoPlay muted loop />
         <div className="absolute inset-0 bg-black/50"></div>
-
-        {/* Content */}
-        <div className="relative text-center px-6" style={{ color: theme === 'dark' ? '#fff' : '#fff' }}>
+        <div className="relative text-center px-6 text-white">
           <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            Explore Our <span style={{ color: '#00bfff' }}>Blogs</span>
+            Discover Our <span className="text-[#00bfff]">Real Estate Insights</span>
           </h1>
-          <p className={`text-lg md:text-xl max-w-2xl mx-auto ${theme === 'dark' ? 'text-white' : 'text-white'}`}>
-            Stay updated with the latest insights, trends, and knowledge in{' '}
-            <span className="font-semibold" style={{ color: theme === 'dark' ? '#00bfff' : '#00bfff' }}>
-              AI, Web Development
-            </span>
-            , Data Science, and more. Learn and grow with us!
+          <p className="text-lg md:text-xl max-w-2xl mx-auto">
+            Stay ahead in the property market with expert tips, investment strategies, home buying guides, and real estate trends.
           </p>
         </div>
       </section>
 
-      {/* Latest Blogs Section */}
-      <section className={`py-16 ${theme === 'dark' ? 'bg-[#181818]' : 'bg-[#e6f7ff]'}`}>
+      {/* ================= FEATURED ARTICLE ================= */}
+<section
+  className={`py-20 px-6 transition-colors duration-500 ${
+    theme === "dark" ? "bg-[#181818] text-white" : "bg-[#f0f8ff] text-black"
+  }`}
+>
+  <h2
+    className={`text-4xl md:text-5xl font-bold text-center mb-12 ${
+      theme === "dark" ? "text-white" : "text-black"
+    }`}
+  >
+    Featured <span className="text-[#00bfff]">Article</span>
+  </h2>
+
+  <div
+    className={`group relative flex flex-col md:flex-row rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-500 ${
+      theme === "dark" ? "bg-[#222]" : "bg-white"
+    }`}
+  >
+    {/* Image Section - LEFT */}
+    <div className="w-full md:w-1/2 relative overflow-hidden">
+      <img
+        src={featuredArticle.image}
+        alt={featuredArticle.title}
+        className="w-full h-64 md:h-[400px] object-cover transform transition duration-500 group-hover:scale-105"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+      <div
+        className={`absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full shadow ${
+          theme === "dark"
+            ? "bg-[#00bfff] text-black"
+            : "bg-[#00bfff] text-black"
+        }`}
+      >
+        {featuredArticle.tag}
+      </div>
+    </div>
+
+    {/* Content Section - RIGHT */}
+    <div className="w-full md:w-1/2 p-8 lg:p-10 flex flex-col justify-center">
+      <h3
+        className={`text-3xl lg:text-4xl font-bold mb-4 ${
+          theme === "dark" ? "text-white" : "text-black"
+        }`}
+      >
+        {featuredArticle.title}
+      </h3>
+      <p
+        className={`text-lg leading-relaxed mb-6 text-justify ${
+          theme === "dark" ? "text-gray-300" : "text-gray-700"
+        }`}
+      >
+        {featuredArticle.description}
+      </p>
+
+      <div
+        className={`flex flex-wrap items-center gap-3 text-sm ${
+          theme === "dark" ? "text-gray-400" : "text-gray-600"
+        }`}
+      >
+        <span>By {featuredArticle.author}</span>
+        <span className="opacity-40">•</span>
+        <span>{new Date(featuredArticle.createdAt).toLocaleDateString()}</span>
+        <span className="opacity-40">•</span>
+        <span>{featuredArticle.readTime}</span>
+      </div>
+
+      <a
+        href={featuredArticle.link}
+        className={`inline-flex items-center w-fit mt-6 px-6 py-3 rounded-full font-semibold transition ${
+          theme === "dark"
+            ? "bg-blue-500 hover:bg-blue-400 text-white"
+            : "bg-[#00bfff] text-white hover:bg-[#009acd]"
+        }`}
+      >
+        Read More →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+      {/* ================= LATEST BLOGS ================= */}
+      <section
+  className={`py-16 ${theme === "dark" ? "bg-[#181818]" : "bg-[#e6f7ff]"}`}
+>
+  <div className="max-w-7xl mx-auto px-6">
+    <h2
+      className={`text-4xl md:text-5xl font-bold text-center mb-12 ${textMain}`}
+    >
+      Latest <span className="text-[#00bfff]">Real Estate Blogs</span>
+    </h2>
+
+    <div className="grid md:grid-cols-3 gap-8">
+      {/* Blog 1 */}
+      <article
+        className={`group rounded-2xl shadow transition duration-300 overflow-hidden hover:shadow-xl ${
+          theme === "dark" ? "bg-[#222] text-white" : "bg-white text-black"
+        }`}
+      >
+        <div className="relative overflow-hidden">
+          <img
+            src={image}
+            alt="Luxury Apartment Trends"
+            className="w-full h-48 object-cover transform transition duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition" />
+        </div>
+        <div className="p-6">
+          <h3 className={`text-xl font-semibold mb-2 ${textMain}`}>
+            Luxury Apartment Trends in 2025
+          </h3>
+          <p className={`text-sm leading-relaxed mb-3 ${subText}`}>
+            Explore the latest features and amenities buyers are seeking in
+            premium apartments this year.
+          </p>
+          <div
+            className={`text-xs mb-1 ${
+              theme === "dark" ? "text-gray-400" : "text-gray-600"
+            }`}
+          >
+            By John Doe
+          </div>
+          <div
+            className={`text-xs ${
+              theme === "dark" ? "text-gray-500" : "text-gray-500"
+            }`}
+          >
+            {new Date("2025-08-21").toLocaleString()}
+          </div>
+
+          {/* Button 1 */}
+          <a
+            href="/article"
+            className="inline-block mt-4 px-4 py-2 rounded-lg bg-[#00bfff] text-white hover:bg-[#009acd] transition"
+          >
+            Read More
+          </a>
+        </div>
+      </article>
+
+      {/* Blog 2 */}
+      <article
+        className={`group rounded-2xl shadow transition duration-300 overflow-hidden hover:shadow-xl ${
+          theme === "dark" ? "bg-[#222] text-white" : "bg-white text-black"
+        }`}
+      >
+        <div className="relative overflow-hidden">
+          <img
+            src={image1}
+            alt="Smart Homes"
+            className="w-full h-48 object-cover transform transition duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition" />
+        </div>
+        <div className="p-6">
+          <h3 className={`text-xl font-semibold mb-2 ${textMain}`}>
+            Smart Homes: Future of Real Estate
+          </h3>
+          <p className={`text-sm leading-relaxed mb-3 ${subText}`}>
+            How technology and AI are transforming the way we live in modern
+            smart homes.
+          </p>
+          <div
+            className={`text-xs mb-1 ${
+              theme === "dark" ? "text-gray-400" : "text-gray-600"
+            }`}
+          >
+            By Sarah Lee
+          </div>
+          <div
+            className={`text-xs ${
+              theme === "dark" ? "text-gray-500" : "text-gray-500"
+            }`}
+          >
+            {new Date("2025-08-20").toLocaleString()}
+          </div>
+
+          {/* Button 2 */}
+          <a
+            href="/article"
+            className="inline-block mt-4 px-4 py-2 rounded-lg bg-[#00bfff] text-white hover:bg-[#009acd] transition"
+          >
+            Explore
+          </a>
+        </div>
+      </article>
+
+      {/* Blog 3 */}
+      <article
+        className={`group rounded-2xl shadow transition duration-300 overflow-hidden hover:shadow-xl ${
+          theme === "dark" ? "bg-[#222] text-white" : "bg-white text-black"
+        }`}
+      >
+        <div className="relative overflow-hidden">
+          <img
+            src={image2}
+            alt="Affordable Housing"
+            className="w-full h-48 object-cover transform transition duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition" />
+        </div>
+        <div className="p-6">
+          <h3 className={`text-xl font-semibold mb-2 ${textMain}`}>
+            Affordable Housing in Cities
+          </h3>
+          <p className={`text-sm leading-relaxed mb-3 ${subText}`}>
+            A deep dive into the challenges and opportunities of affordable
+            housing projects in urban areas.
+          </p>
+          <div
+            className={`text-xs mb-1 ${
+              theme === "dark" ? "text-gray-400" : "text-gray-600"
+            }`}
+          >
+            By Mark Wilson
+          </div>
+          <div
+            className={`text-xs ${
+              theme === "dark" ? "text-gray-500" : "text-gray-500"
+            }`}
+          >
+            {new Date("2025-08-18").toLocaleString()}
+          </div>
+
+          {/* Button 3 */}
+          <a
+            href="/article"
+            className="inline-block mt-4 px-4 py-2 rounded-lg bg-[#00bfff] text-white hover:bg-[#009acd] transition"
+          >
+            Details
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+      {/* ================= SERVICE COMPARISON ================= */}
+      <section className={`py-16 ${theme === "dark" ? "bg-[#222]" : "bg-[#00bfff]"}`}>
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
-            Latest <span className="text-[#00bfff]">Blogs</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-white">
+            Real Estate Service Comparison
           </h2>
-          {latestBlogs.length > 0 ? (
-            <div className="grid md:grid-cols-3 gap-8">
-              {latestBlogs.map((blog, idx) => (
-                <article key={idx} className={`rounded-2xl shadow hover:shadow-lg transition duration-300 overflow-hidden ${theme === 'dark' ? 'bg-[#222] text-white' : 'bg-gray-50 text-black'}`}>
-                  <img src={blog.image} alt={blog.title} className="w-full h-48 object-cover" />
-                  <div className="p-6">
-                    <h3 className={`text-xl font-semibold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>{blog.title}</h3>
-                    <p className={`text-sm leading-relaxed mb-2 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-600'}`}>{blog.description}</p>
-                    <div className={`text-xs mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>By {blog.author}</div>
-                    <div className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-400'}`}>{new Date(blog.createdAt).toLocaleString()}</div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className={`text-center text-lg ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>No blogs added yet.</p>
-          )}
+          <div className="overflow-x-auto">
+            <table className="w-full border rounded-lg shadow-md text-left border-gray-200">
+              <thead className="bg-black text-white">
+                <tr>
+                  <th className="px-6 py-3">Features</th>
+                  {services.map((service, idx) => (
+                    <th key={idx} className="px-6 py-3 text-center">
+                      {service.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-200">
+                {features.map((feature, i) => (
+                  <tr key={i}>
+                    <td className="px-6 py-4 font-semibold text-gray-700">{feature}</td>
+                    {services.map((service, j) => (
+                      <td key={j} className="px-6 py-4 text-center text-gray-600">
+                        {service.features[i] || "—"}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      {/* Featured Articles Section */}
-      <section className={`py-16 ${theme === 'dark' ? 'bg-[#222]' : 'bg-[#00bfff]'}`}>
-        <div className="max-w-7xl mx-auto px-6">
-          {/* Heading */}
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
-            Featured <span style={{ color: '#fff' }}>Articles</span>
+      {/* ================= MYTHS & FACTS ================= */}
+      <section className={`py-16 ${theme === "dark" ? "bg-[#181818]" : "bg-[#e6f7ff]"}`}>
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-[#00bfff]">
+            Real Estate Myths & Facts
           </h2>
-
-          {/* Grid */}
-          <div className="grid md:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <article
-                key={index}
-                className={`rounded-2xl shadow hover:shadow-lg transition duration-300 overflow-hidden ${theme === 'dark' ? 'bg-[#222] text-white' : 'bg-gray-50 text-black'}`}
-              >
-                {/* Image */}
-                <img
-                  src={feature.image}
-                  alt={feature.title}
-                  className="w-full h-48 object-cover"
-                />
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className={`text-xl font-semibold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                    {feature.title}
-                  </h3>
-                  <p className={`text-sm leading-relaxed mb-4 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-600'}`}>
-                    {feature.description}
-                  </p>
-                  <Link
-                    to={
-                      feature.title === "AI & Machine Learning"
-                        ? "/blog/1"
-                        : feature.title === "Web Development"
-                        ? "/blog/2"
-                        : feature.title === "Data Science"
-                        ? "/blog/3"
-                        : feature.link
-                    }
-                    className="text-[#00bfff] font-semibold hover:underline"
-                  >
-                    Read More →
-                  </Link>
+          <div className="grid md:grid-cols-2 gap-10">
+            {mythsFacts.map((item, index) => (
+              <div key={index} className="space-y-4">
+                <div className="flex gap-2">
+                  <h3 className="text-red-600 font-bold">Myth:</h3>
+                  <p className={theme === "dark" ? "text-white" : "text-black"}>{item.myth}</p>
                 </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      {/* Categories Section */}
-      <section className={`py-16 ${theme === 'dark' ? 'bg-[#181818]' : 'bg-[#e6f7ff]'}`}>
-        <div className="max-w-7xl mx-auto px-6 grid  md:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Explore by <span style={{ color: '#00bfff' }}>Categories</span>
-            </h2>
-            <p className={`text-lg mb-6 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>
-              Our blogs are thoughtfully categorized to help you easily find
-              content that matches your interests—whether it's{' '}
-              <span className="font-semibold" style={{ color: '#00bfff' }}>
-                AI, Web Development, Data Science,
-              </span>{' '}
-              or practical strategies to grow your business.
-            </p>
-            <p className={theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}>
-              Browse the categories and dive into articles curated to keep you ahead 
-              of the curve in technology and industry trends. Whether you’re a 
-              beginner exploring new fields, a professional seeking advanced knowledge, 
-              or a business leader looking for growth strategies, our blogs provide 
-              practical insights, step-by-step guides, and expert opinions tailored to 
-              your journey. Stay inspired, stay informed, and stay connected with the 
-              ever-evolving digital world.
-            </p>
-
-          </div>
-
-          {/* Right Cards Grid */}
-          <div className="grid  sm:grid-cols-2 gap-6">
-            {categories.map((cat, index) => (
-              <div
-                key={index}
-                className={`p-6 rounded-2xl shadow-md hover:shadow-lg transition ${theme === 'dark' ? 'bg-[#222] text-white' : 'bg-white text-black'}`}
-              >
-                <div className="text-3xl mb-4">{cat.icon}</div>
-                <h3 className="text-xl font-semibold mb-2" style={{ color: '#00bfff' }}>{cat.name}</h3>
-                <p className={theme === 'dark' ? 'text-gray-200' : 'text-gray-600'}>{cat.desc}</p>
+                <div className="flex gap-2">
+                  <h3 className="text-green-600 font-bold">Fact:</h3>
+                  <p className={theme === "dark" ? "text-white" : "text-black"}>{item.fact}</p>
+                </div>
+                <div className="h-px bg-gradient-to-r from-transparent via-[#00bfff]/40 to-transparent" />
               </div>
             ))}
           </div>
         </div>
       </section>
-
-
-
-
-      <section className={`py-16 ${theme === 'dark' ? 'bg-[#222]' : 'bg-[#00bfff]'}`}>
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Heading */}
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
-              Service <span style={{ color: '#fff' }}>Comparison</span>
-            </h2>
-
-        {/* Responsive Table */}
-        <div className="overflow-x-auto">
-          <table className={`w-full border rounded-lg shadow-md text-left ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
-            <thead className={theme === 'dark' ? 'bg-[#111] text-white' : 'bg-[#000] text-white'}>
-              <tr>
-                <th className="px-6 py-3">Features</th>
-                {services.map((service, idx) => (
-                  <th key={idx} className="px-6 py-3 text-center">
-                    {service.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className={theme === 'dark' ? 'bg-[#222] divide-y divide-gray-700' : 'bg-white divide-y divide-gray-200'}>
-              {services[0].features.map((_, i) => (
-                <tr key={i}>
-                  {/* Feature Name */}
-                  <td className={`px-6 py-4 font-semibold ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>
-                    {services[0].features[i]}
-                  </td>
-                  {/* Features across services */}
-                  {services.map((service, j) => (
-                    <td
-                      key={j}
-                      className={`px-6 py-4 text-center ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}
-                    >
-                      {service.features[i] || "—"}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-
-
-  <section className={`py-16 ${theme === 'dark' ? 'bg-[#181818]' : 'bg-[#e6f7ff]'}`}>
-    <div className="max-w-6xl mx-auto px-6">
-      {/* Heading */}
-      <h2 className="text-4xl md:text-5xl font-bold text-center mb-12" style={{ color: '#00bfff' }}>
-        Myths & Facts
-      </h2>
-
-      {/* Grid */}
-      <div className="grid md:grid-cols-2 gap-10">
-        {/* Item 1 */}
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            <h3 className="text-red-600 font-bold">Myth:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>You need a lot of money to start investing.</p>
-          </div>
-          <div className="flex gap-2">
-            <h3 className="text-green-600 font-bold">Fact:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>You can start with small amounts thanks to fractional shares and micro-investing apps.</p>
-          </div>
-        </div>
-
-        {/* Item 2 */}
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            <h3 className="text-red-600 font-bold">Myth:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>Checking your credit score hurts it.</p>
-          </div>
-          <div className="flex gap-2">
-            <h3 className="text-green-600 font-bold">Fact:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>Checking your own score is a soft inquiry and does not affect your credit.</p>
-          </div>
-        </div>
-
-        {/* Item 3 */}
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            <h3 className="text-red-600 font-bold">Myth:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>All debt is bad.</p>
-          </div>
-          <div className="flex gap-2">
-            <h3 className="text-green-600 font-bold">Fact:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>Some debt like mortgages or student loans can be good if managed responsibly.</p>
-          </div>
-        </div>
-
-        {/* Item 4 */}
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            <h3 className="text-red-600 font-bold">Myth:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>Investing is the same as gambling.</p>
-          </div>
-          <div className="flex gap-2">
-            <h3 className="text-green-600 font-bold">Fact:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>Investing is based on research and growth, while gambling is based on chance.</p>
-          </div>
-        </div>
-
-        {/* Item 5 */}
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            <h3 className="text-red-600 font-bold">Myth:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>You should always avoid credit cards.</p>
-          </div>
-          <div className="flex gap-2">
-            <h3 className="text-green-600 font-bold">Fact:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>Credit cards can be useful if used responsibly and paid off monthly.</p>
-          </div>
-        </div>
-
-        {/* Item 6 */}
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            <h3 className="text-red-600 font-bold">Myth:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>Renting is throwing money away.</p>
-          </div>
-          <div className="flex gap-2">
-            <h3 className="text-green-600 font-bold">Fact:</h3>
-            <p className={theme === 'dark' ? 'text-white' : 'text-black'}>Renting can be a smart financial choice depending on your goals.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
     </div>
   );
-}
+};
+
+export default Blog;

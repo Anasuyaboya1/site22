@@ -1,359 +1,398 @@
+import { Link } from "react-router-dom"; // Removed BrowserRouter from this import as it's not used directly here anymore
+import React, { useState, useEffect } from "react";
+import { motion } from 'framer-motion';
+import { Briefcase, Users, Award, ShieldCheck } from 'lucide-react';
+import backgroudvedio from "../assets/home23.mp4"; // Retained for reference, but not used in the code
+import img from "../assets/villa.jpg"; // your background image
+import img1 from "../assets/villa2.jpg"; // Assuming you have a CSS file for additional styles
+import img2 from "../assets/villa3.jpg"; 
+import img3 from "../assets/villa4.jpg";
+import img4 from "../assets/villa12.jpg"; // Placeholder for additional images
+import img5 from "../assets/villa7.jpg"; // Placeholder for additional images
+import img6 from "../assets/villa11.jpg"; // Placeholder for additional images
+import img7 from "../assets/villa6.jpg"; // Placeholder for additional images
+import img8 from "../assets/villa9.jpg"; // Placeholder for additional images
+import img9 from "../assets/villa10.jpg"; // Placeholder for additional images
+// =========================================================================
+// Replaced local asset imports with placeholder URLs
+// =========================================================================
+const home2VideoPlaceholder = {
+  backgroundVideo: backgroudvedio,
+};const logoPlaceholders = [
+  { src: "https://placehold.co/120x80/cccccc/000000?text=Logo1", alt: "Merck" },
+  { src: "https://placehold.co/120x80/dddddd/000000?text=Logo2", alt: "Gusto" },
+  { src: "https://placehold.co/120x80/eeeeee/000000?text=Logo3", alt: "HCA Healthcare" },
+  { src: "https://placehold.co/120x80/cccccc/000000?text=Logo4", alt: "Logo 4" },
+  { src: "https://placehold.co/120x80/dddddd/000000?text=Logo5", alt: "Logo 5" },
+  { src: "https://placehold.co/120x80/eeeeee/000000?text=Logo6", alt: "Logo 6" },
+  { src: "https://placehold.co/120x80/cccccc/000000?text=Logo7", alt: "Logo 7" },
+  { src: "https://placehold.co/120x80/dddddd/000000?text=Logo8", alt: "Logo 8" },
+  { src: "https://placehold.co/120x80/eeeeee/000000?text=Logo9", alt: "Logo 9" },
+  { src: "https://placehold.co/120x80/cccccc/000000?text=Logo10", alt: "Logo 10" },
+];
 
-import { Link } from "react-router-dom";
-import React from "react";
+const reImagePlaceholders = [
+  img4,
+  img5,
+  img6,
+  img7,
+  img8,
+  img9,
+];
+
+const villaImagePlaceholder = "https://placehold.co/600x400/cccccc/000000?text=Luxury%20Villa";
 
 
-import home2Video from "../assets/home2hero.mp4";
-import logo1 from "../assets/1.png";
-import logo2 from "../assets/2.png";
-import logo3 from "../assets/3.png";
-import logo4 from "../assets/4.png";
-import logo5 from "../assets/5.webp";
-import logo6 from "../assets/6.png";
-import logo7 from "../assets/7.png";
-import logo8 from "../assets/8.png";
-import logo9 from "../assets/9.png";
-import logo10 from "../assets/10.png";
+// =========================================================================
+// WhyChooseUs Component Definition
+// =========================================================================
 
-export default function Home2() {
-  // Theme state synced with Header
-  const [theme, setTheme] = React.useState('light');
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedTheme = localStorage.getItem('theme') || 'light';
-      setTheme(storedTheme);
-      const handleThemeChange = () => {
-        const newTheme = localStorage.getItem('theme') || 'light';
-        setTheme(newTheme);
-      };
-      window.addEventListener('theme-changed', handleThemeChange);
-      window.addEventListener('storage', handleThemeChange);
-      return () => {
-        window.removeEventListener('theme-changed', handleThemeChange);
-        window.removeEventListener('storage', handleThemeChange);
-      };
-    }
-  }, []);
-  const [showRegister, setShowRegister] = React.useState(null); // index of webinar or null
-  const [registerForm, setRegisterForm] = React.useState({ name: '', email: '' });
-
-  // Handle registration form input
-  const handleRegisterInput = (e) => {
-    const { name, value } = e.target;
-    setRegisterForm((prev) => ({ ...prev, [name]: value }));
-  };
-
-  // Handle registration submit
-  const handleRegisterSubmit = (e, webinar) => {
-    e.preventDefault();
-    if (!registerForm.name || !registerForm.email) return;
-    const stored = localStorage.getItem('webinarRegistrations');
-    const registrations = stored ? JSON.parse(stored) : [];
-    registrations.push({
-      ...registerForm,
-      webinarTitle: webinar.title,
-      webinarDate: webinar.date,
-      webinarDescription: webinar.description,
-      registeredAt: new Date().toISOString(),
-    });
-    localStorage.setItem('webinarRegistrations', JSON.stringify(registrations));
-    setRegisterForm({ name: '', email: '' });
-    setShowRegister(null);
-    alert('Registration successful!');
-  };
-  const [webinars, setWebinars] = React.useState([]);
-  React.useEffect(() => {
-    const storedWebinars = localStorage.getItem("webinars");
-    if (storedWebinars) {
-      setWebinars(JSON.parse(storedWebinars));
-    }
-    const handleStorage = () => {
-      const updated = localStorage.getItem("webinars");
-      setWebinars(updated ? JSON.parse(updated) : []);
-    };
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
-  }, []);
-  const offers = [
-    {
-      title: "50% Off Beginner Courses",
-      description: "Kickstart your learning journey with our top beginner courses at half the price.",
-      bg: "bg-[#00BFFF]",
-    },
-    {
-      title: "Free Trial for 7 Days",
-      description: "Experience our platform for free and explore all features before committing.",
-      bg: "bg-[#00BFFF]",
-    },
-    {
-      title: "Certificate Programs",
-      description: "Earn recognized certificates for your achievements and boost your resume.",
-      bg: "bg-[#00BFFF]",
-    },
-  ];
-  const insights = [
+const whyUsReasons = [
   {
-    title: "10K+",
-    subtitle: "Students Enrolled",
+    id: 1,
+    icon: Briefcase,
+    title: 'Unmatched Market Expertise',
+    description: 'Our team possesses deep local market knowledge, providing you with data-driven insights and strategic advice to make informed decisions.',
+    // Using full Tailwind class strings for direct use
+    bgClass: 'bg-blue-600',
+    hoverTextClass: 'group-hover:text-blue-700 dark:group-hover:text-blue-300',
+    hoverBorderClass: 'border-blue-400',
+    gradientToClass: 'to-blue-200 dark:to-blue-700',
+    underlineClass: 'bg-blue-600',
   },
   {
-    title: "500+",
-    subtitle: "Expert Instructors",
+    id: 2,
+    icon: Users,
+    title: 'Personalized Client Service',
+    description: 'Your unique goals are our priority. We offer bespoke solutions and dedicated support, ensuring a tailored experience from start to finish.',
+    bgClass: 'bg-emerald-600',
+    hoverTextClass: 'group-hover:text-emerald-700 dark:group-hover:text-emerald-300',
+    hoverBorderClass: 'border-emerald-400',
+    gradientToClass: 'to-emerald-200 dark:to-emerald-700',
+    underlineClass: 'bg-emerald-600',
   },
   {
-    title: "120+",
-    subtitle: "Courses Available",
+    id: 3,
+    icon: Award,
+    title: 'Proven Track Record',
+    description: 'With years of successful transactions and satisfied clients, our reputation is built on results and a commitment to excellence.',
+    bgClass: 'bg-purple-600',
+    hoverTextClass: 'group-hover:text-purple-700 dark:group-hover:text-purple-300',
+    hoverBorderClass: 'border-purple-400',
+    gradientToClass: 'to-purple-200 dark:to-purple-700',
+    underlineClass: 'bg-purple-600',
   },
   {
-    title: "95%",
-    subtitle: "Student Satisfaction",
+    id: 4,
+    icon: ShieldCheck,
+    title: 'Seamless & Stress-Free Process',
+    description: 'We streamline every step of your real estate journey, handling complexities with efficiency and clear communication for a smooth transaction.',
+    bgClass: 'bg-rose-600',
+    hoverTextClass: 'group-hover:text-rose-700 dark:group-hover:text-rose-300',
+    hoverBorderClass: 'border-rose-400',
+    gradientToClass: 'to-rose-200 dark:to-rose-700',
+    underlineClass: 'bg-rose-600',
   },
 ];
 
-
-  const logos = [logo1, logo2, logo3, logo4, logo5, logo6, logo7, logo8, logo9, logo10];
-  const scrollRef = React.useRef(null);
+const WhyChooseUs = () => {
   return (
-    <div className={
-      `${theme === 'dark' ? 'min-h-screen  text-white' : 'min-h-screen  text-white'}`
-    }>
+    <section className="py-16 px-4 bg-white dark:bg-gray-950 font-inter">
+      <div className="max-w-7xl mx-auto text-center">
+        <motion.h2
+          className="text-4xl font-extrabold text-gray-900 dark:text-white sm:text-5xl lg:text-6xl mb-4"
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          Why <span className="text-blue-600 dark:text-blue-400">Partner</span> With Us?
+        </motion.h2>
+        <motion.p
+          className="mt-6 text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          Discover the foundational principles that distinguish our service and ensure your real estate success.
+        </motion.p>
 
-      {/* Hero Section */}
-      <section
-        className="relative w-full h-screen overflow-hidden"
-      >
-        <video
-          className="absolute top-0 left-0 w-full h-full object-cover"
-          src={home2Video}
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
-        <div className="absolute inset-0 bg-black/50"></div>
-        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
-          <h1 className="text-4xl md:text-6xl font-bold" style={{ color: theme === 'dark' ? '#fff' : '#fff' }}>
-            Transform Your Future with <span style={{ color: '#00BFFF' }}>Next-Level Learning</span>
-          </h1>
-          <p className={`mt-4 max-w-4xl text-lg md:text-xl ${theme === 'dark' ? 'text-fff' : 'text-fff'}`}>
-            Unlock your potential with our expertly designed courses and interactive learning experiences. 
-            Join thousands of learners who are advancing their careers, mastering new skills, and achieving their goals. 
-            Our platform combines expert instructors, hands-on projects, flexible schedules, and a supportive community to help you succeed faster. 
-            Whether you're looking to start a new career, upskill in your current role, or explore new passions, your learning journey begins here.
-          </p>
-          <button
-            className={
-              `mt-6 px-6 py-3 rounded-lg shadow transition font-semibold ` +
-              (theme === 'dark' ? 'bg-[#00BFFF] text-white hover:bg-[#00BFFF]' : 'bg-[#00BFFF] text-white hover:bg-[#00BFFF]')
-            }
-            onClick={() => {
-              const el = document.getElementById('upcoming');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            Get Started
-          </button>
-        </div>
-      </section>
-      <section
-        className={
-          `w-full py-16 ${theme === 'dark' ? 'bg-[#222]' : 'bg-[#00BFFF]'}`
-        }
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-8 text-center" id="upcoming" style={{ color: '#FFF' }}>Upcoming Webinars</h2>
-          {webinars.length > 0 ? (
-            <div className="grid  lg:grid-cols-3 gap-8">
-              {webinars.map((webinar, idx) => (
-                <div key={idx} className={
-                  `rounded-xl shadow p-6 flex flex-col items-center ` +
-                  (theme === 'dark' ? 'bg-[#181818]' : 'bg-[#e6f7ff]')
-                }>
-                  <h3 className="text-xl font-semibold mb-2" style={{ color: '#00BFFF' }}>{webinar.title}</h3>
-                  <div className={theme === 'dark' ? 'text-gray-400 mb-2' : 'text-gray-600 mb-2'}>{webinar.date}</div>
-                  <div className={theme === 'dark' ? 'text-gray-400 mb-2' : 'text-gray-600 mb-2'}>{webinar.time}</div>
-                  <div className={theme === 'dark' ? 'text-gray-200 mb-4' : 'text-gray-800 mb-4'}>{webinar.description}</div>
-                  <button
-                    className={
-                      `${theme === 'dark' ? 'bg-[#00BFFF] text-white hover:bg-blue-400' : 'bg-[#00BFFF] text-white hover:bg-blue-500'} px-4 py-2 rounded mb-2 transition-colors`
-                    }
-                    onClick={() => setShowRegister(idx)}
-                  >
-                    Register
-                  </button>
-                  {showRegister === idx && (
-                    <form className="w-full mt-2 space-y-2" onSubmit={e => handleRegisterSubmit(e, webinar)}>
-                      <input
-                        type="text"
-                        name="name"
-                        value={registerForm.name}
-                        onChange={handleRegisterInput}
-                        placeholder="Your Name"
-                        className={
-                          `border rounded px-3 py-2 w-full ` +
-                          (theme === 'dark' ? 'bg-[#181818] text-white border-[#00BFFF]' : 'bg-white text-black border-gray-300')
-                        }
-                        required
-                      />
-                      <input
-                        type="email"
-                        name="email"
-                        value={registerForm.email}
-                        onChange={handleRegisterInput}
-                        placeholder="Your Email"
-                        className={
-                          `border rounded px-3 py-2 w-full ` +
-                          (theme === 'dark' ? 'bg-[#181818] text-white border-[#00BFFF]' : 'bg-white text-black border-gray-300')
-                        }
-                        required
-                      />
-                      <div className="flex gap-2">
-                        <button type="submit" className={
-                          `${theme === 'dark' ? 'bg-[#00BFFF] text-white hover:bg-blue-400' : 'bg-[#00BFFF] text-white hover:bg-blue-500'} rounded px-4 py-2 transition-colors`
-                        }>Submit</button>
-                        <button type="button" className={
-                          `${theme === 'dark' ? 'bg-gray-700 text-white hover:bg-gray-600' : 'bg-gray-300 text-black hover:bg-gray-400'} rounded px-4 py-2 transition-colors`
-                        } onClick={() => setShowRegister(null)}>Cancel</button>
-                      </div>
-                    </form>
-                  )}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className={theme === 'dark' ? 'text-gray-400 text-center' : 'text-gray-500 text-center'}>No upcoming webinars at the moment.</p>
-          )}
-        </div>
-      </section>
+        <div className="mt-20 flex flex-col gap-16">
+          {whyUsReasons.map((reason, index) => (
+            <motion.div
+              key={reason.id}
+              className={`group relative flex flex-col md:flex-row items-center md:items-start p-8 rounded-xl
+                          bg-gray-100 dark:bg-gray-800 shadow-xl overflow-hidden
+                          transition-all duration-500 ease-in-out cursor-pointer
+                          ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`} // Alternating layout
+              initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }} // Slide in from alternating sides
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.15 * index, ease: "easeOut" }}
+              whileHover={{ y: -8, boxShadow: "0 25px 50px rgba(0,0,0,0.3)" }}
+              viewport={{ once: true, amount: 0.6 }}
+            >
+              {/* Dynamic Gradient/Highlight on Hover */}
+              <motion.div
+                className={`absolute inset-0 bg-gradient-to-r from-transparent ${reason.gradientToClass} opacity-0`}
+                initial={{ opacity: 0, x: index % 2 === 0 ? '-100%' : '100%' }}
+                whileHover={{ opacity: 0.2, x: '0%' }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+              />
 
-      {/* Special Offers Section */}
-      <section
-        className={
-          `w-full py-16 ${theme === 'dark' ? 'bg-[#181818]' : 'bg-[#e6f7ff]'}`
-        }
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4" style={{ color: '#00BFFF' }}>Special Offers</h2>
-          <p className={theme === 'dark' ? 'text-gray-200 mb-12' : 'text-gray-700 mb-12'}>
-            Grab these limited-time offers to accelerate your learning and make the most of your education journey.
-          </p>
-
-          <div className="grid lg:grid-cols-3 gap-8">
-            {offers.map((offer, index) => (
-              <div
-                key={index}
-                className={`rounded-2xl p-8 shadow-lg hover:scale-105 transform transition text-white ` +
-                  (theme === 'dark' ? 'bg-[#00BFFF]' : offer.bg)}
-              >
-                <h3 className="text-2xl font-semibold mb-4">{offer.title}</h3>
-                <p className="text-md">{offer.description}</p>
+              {/* Icon Container */}
+              <div className={`relative z-10 flex items-center justify-center h-20 w-20 min-w-[5rem] rounded-full shadow-lg mb-6 md:mb-0
+                          ${reason.bgClass} text-white transition-transform duration-300 ease-in-out
+                          group-hover:rotate-[10deg] group-hover:scale-110
+                          ${index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'}`}>
+                <reason.icon size={36} />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section
-        className={
-          `w-full py-16 ${theme === 'dark' ? 'bg-[#222]' : 'bg-[#00bfff]'}`
-        }
-      >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 grid text-justify lg:grid-cols-2 gap-12 items-center">
-        {/* Left Side Content */}
-        <div>
-          <h2
-            className="text-3xl font-bold mb-4"
-            style={{ color: theme === 'dark' ? '#00BFFF' : '#fff' }}
-          >
-            Our Impactful Insights
-          </h2>
-          <p className={theme === 'dark' ? 'text-gray-200 mb-6' : 'text-gray-700 mb-6'} >
-            We are proud of the results we deliver for learners worldwide. Our platform is designed to empower students and professionals to achieve their learning goals efficiently.
-          </p>
-          <p className={theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}>
-            From expert instructors to a wide range of courses, interactive learning, and consistent student satisfaction, our metrics reflect our commitment to quality education.
-          </p>
-        </div>
 
-        {/* Right Side Cards */}
-        <div className="grid lg:grid-cols-2 gap-6">
-          {insights.map((insight, index) => (
-            <div key={index} className={`p-6 rounded-2xl shadow hover:shadow-lg transition text-center ` + (theme === 'dark' ? 'bg-[#181818]' : 'bg-white')}>
-              <h3 className="text-4xl font-bold" style={{ color: '#00BFFF' }}>{insight.title}</h3>
-              <p className={theme === 'dark' ? 'text-gray-200 mt-2' : 'text-gray-700 mt-2'}>{insight.subtitle}</p>
-            </div>
+              {/* Text Content */}
+              <div className={`relative z-10 flex flex-col ${index % 2 === 0 ? 'text-center md:text-left' : 'text-center md:text-right'} w-full`}>
+                <h3 className={`text-3xl font-bold mb-3 text-gray-900 dark:text-white
+                            transition-colors duration-300 ${reason.hoverTextClass}`}>
+                  {reason.title}
+                </h3>
+                <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+                  {reason.description}
+                </p>
+                {/* Underline effect on hover */}
+                <motion.div
+                  className={`mt-4 mx-auto md:mx-0 h-1 ${reason.underlineClass} rounded-full`}
+                  style={{ width: index % 2 === 0 ? '0%' : 'auto', alignSelf: index % 2 === 0 ? 'flex-start' : 'flex-end' }}
+                  initial={{ width: 0 }}
+                  whileHover={{ width: '50%' }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                />
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
     </section>
+  );
+};
 
 
+export default function Home2() {
+  // Theme state
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  });
 
+  useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [theme]);
 
-    <section
-      className={
-        `w-full py-16 ${theme === 'dark' ? 'bg-[#181818]' : 'bg-[#e6f7ff]'}`
-      }
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-        <h2
-          className={`text-3xl font-bold text-center mb-4 ${theme === 'dark' ? 'text-white' : 'text-black'}`}
-        >
-          Partnered with <span style={{ color: '#00BFFF' }}>Top Institutions</span> to produce
-          <span style={{ color: '#00BFFF' }}> Best Quality Education</span> content for Free
-        </h2>
-        <p className={theme === 'dark' ? 'text-gray-200 mb-12' : 'text-gray-700 mb-12'}>
-          We collaborate with industry-leading organizations to deliver the best learning experience.
-        </p>
+  // Image carousel state
+  const images = reImagePlaceholders;
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-        <div className="overflow-hidden relative">
-          <div
-            className="flex animate-logo-scroll"
-            style={{ width: `${logos.length * 2 * 120}px` }}
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 1500);
+    return () => clearInterval(interval);
+  }, [images.length]);
+
+  // Logos
+  const logos = logoPlaceholders;
+
+  // Properties
+  const properties = [
+    {
+      id: 1,
+      title: "Luxury Villa in Hyderabad",
+      location: "Banjara Hills, Hyderabad",
+      price: "₹2.5 Cr",
+      offer: "Hot Deal",
+      offerColor: "bg-red-500",
+      image: img, // Using placeholder image
+    },
+    {
+      id: 2,
+      title: "Modern Apartment",
+      location: "Hitech City, Hyderabad",
+      price: "₹85 Lakh",
+      offer: "Special Offer",
+      offerColor: "bg-green-500",
+      image: img1,
+    },
+    {
+      id: 3,
+      title: "Independent House",
+      location: "Kukatpally, Hyderabad",
+      price: "₹1.2 Cr",
+      offer: "Limited Time",
+      offerColor: "bg-orange-500",
+      image: img2,
+    },
+    {
+      id: 4,
+      title: "Premium Office Space",
+      location: "Madhapur, Hyderabad",
+      price: "₹3.8 Cr",
+      offer: "New Listing",
+      offerColor: "bg-blue-600",
+      image: img3,
+    },
+  ];
+
+  return (
+    <div className={theme === "dark" ? "min-h-screen text-white" : "min-h-screen text-black"}>
+      {/* Hero Section */}
+      <section className="relative w-full h-screen overflow-hidden">
+        <video
+          className="absolute top-0 left-0 w-full h-full object-cover"
+          src={backgroudvedio}
+          autoPlay
+          muted
+          loop
+          playsInline
+        ></video>
+        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+          <h1 
+            className="text-4xl md:text-6xl font-bold" 
+            style={{ color: '#fff' }}
           >
-            {/* Duplicate logos for seamless infinite scroll */}
-            {logos.concat(logos).map((logo, index) => (
-              <div key={index} className="flex-shrink-0 px-6" style={{ width: '120px' }}>
-                <img
-                  src={logo}
-                  alt={`Partner ${index + 1}`}
-                  className="h-20 object-contain transition-transform duration-300 hover:scale-110"
-                />
-              </div>
+            Find Your Dream Home <span style={{ color: '#00BFFF' }}>Today</span>
+          </h1>
+          <p className="mt-4 max-w-4xl text-lg md:text-xl text-white">
+            Discover the perfect property that fits your lifestyle. From modern apartments to luxury estates, we make your home search simple, fast, and stress-free
+          </p>
+          <button
+            onClick={() => window.scrollTo({ top: document.getElementById('about-us').offsetTop, behavior: 'smooth' })}
+            className={
+              `${theme === 'dark' ? 'bg-[#facc15] text-white hover:bg-[#00BFFF]' : 'bg-[#00BFFF] text-white hover:bg-[#00CFFF]'} px-6 py-3 mt-5 rounded-lg transition-colors font-semibold`
+            }
+          >
+            Learn More
+          </button>
+        </div>
+      </section>
+
+      {/* Before & After Section */}
+      <section className={`w-full py-16 sm:py-20 ${theme === "dark" ? "bg-[#000]" : "bg-[#FFF]"}`} id="before-after">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <h2 className="text-4xl font-bold mb-4" style={{ color: theme === "dark" ? "#fff" : "#000" }}>
+            Transformations That Speak
+          </h2>
+          <p className={`text-lg mb-12 ${theme === "dark" ? "text-gray-300" : "text-gray-600"}`}>
+            See the difference our expertise makes — real before & after results
+            from our construction projects.
+          </p>
+          <div className="relative w-full h-[500px] max-w-full mx-auto">
+            <img
+              src={images[currentIndex]}
+              alt={`Result ${currentIndex + 1}`}
+              className="w-full h-[500px] rounded-2xl shadow-lg transition-opacity duration-700 object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Logos Section */}
+      <section className={`w-full py-16 ${theme === "dark" ? "bg-[#181818]" : "bg-[#e6f7ff]"}`}>
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className={`text-3xl font-bold text-center mb-4 ${theme === "dark" ? "text-white" : "text-black"}`}>
+            Partnered with <span style={{ color: "#00BFFF" }}>Top Institutions</span>
+          </h2>
+          <div className="overflow-hidden relative">
+            <div className="flex animate-logo-scroll" style={{ width: `${logos.length * 2 * 120}px` }}>
+              {logos.concat(logos).map((logo, index) => (
+                <div key={index} className="flex-shrink-0 px-6" style={{ width: "224px" }}>
+  <img src={logo.src} alt={logo.alt} className="h-56 w-56 object-cover transition-transform duration-300 hover:scale-110" />
+</div>
+              ))}
+            </div>
+          </div>
+          <style>{`
+            @keyframes logo-scroll {
+              0% { transform: translateX(0); }
+              100% { transform: translateX(-50%); }
+            }
+            .animate-logo-scroll {
+              animation: logo-scroll 30s linear infinite;
+            }
+          `}</style>
+        </div>
+      </section>
+
+
+      
+
+      {/* Special Offers Section */}
+      <section className={`w-full py-16 ${theme === "dark" ? "bg-[#111]" : "bg-[#f0f9ff]"}`} id="special-offers">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-4xl font-bold text-center mb-12 text-[#00BFFF]">Special Bumper Offers</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {properties.map((property) => (
+              <Link
+                key={property.id}
+                to={`/property/${property.id}`}
+                className="group block rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 bg-white dark:bg-[#1a1a1a]"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={property.image}
+                    alt={property.title}
+                    className="w-full h-60 object-cover animate-zoom-slow"
+                  />
+                  <span className={`absolute top-3 left-3 ${property.offerColor} text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md animate-bounce`}>
+                    {property.offer}
+                  </span>
+                  <span className="absolute bottom-3 right-3 bg-[#00BFFF] text-white text-sm font-semibold px-3 py-1 rounded-lg shadow">
+                    {property.price}
+                  </span>
+                </div>
+                <div className="p-5 text-center">
+                  <h3 className={`text-lg font-bold mb-2 ${theme === "dark" ? "text-white" : "text-gray-800"}`}>
+                    {property.title}
+                  </h3>
+                  <p className={`text-sm ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`}>
+                    {property.location}
+                  </p>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
-        <style>{`
-          @keyframes logo-scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-          .animate-logo-scroll {
-            animation: logo-scroll 30s linear infinite;
-          }
-        `}</style>
-      </div>
+      </section>
 
-      {/* No animation */}
-    </section>
-
-
-      {/* Upcoming Webinars Section */}
-      
-
-      <section
-        className={`w-full py-16 flex items-center justify-center ${theme === 'dark' ? 'bg-[#222]' : 'bg-[#00BFFF]'}`}
-      >
-        <div className="max-w-2xl mx-auto text-center px-6">
-          <h2 className="text-4xl font-bold mb-4" style={{ color: theme === 'dark' ? '#fff' : '#fff' }}>Ready to Transform Your Career?</h2>
-          <p className={`text-lg mb-8 ${theme === 'dark' ? 'text-white' : 'text-white'}`}>Join thousands of learners who have upskilled and advanced their careers with our expert-led online courses. Start your journey today!</p>
-          <Link
-            to="/contactus"
-            className={`inline-block font-semibold px-8 py-4 rounded-lg shadow transition-colors text-xl ${theme === 'dark' ? 'bg-white text-[#00BFFF] hover:bg-gray-200' : 'bg-white text-[#00BFFF] hover:bg-blue-100'}`}
-          >
-            Get Started
-          </Link>
+      {/* Why Choose Us Section - Added Here */}
+      <WhyChooseUs />
+      <section className="py-20 px-6 text-center bg-blue-600 text-white">
+        <h2 className="text-3xl font-bold mb-6">Subscribe to Our Newsletter</h2>
+        <p className="mb-6">Get the latest property updates directly in your inbox.</p>
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <input
+            type="email"
+            placeholder="Your Email"
+            className="p-3 rounded-lg text-black w-full sm:w-80"
+          />
+          <Link to="/contactus">
+  <button className="px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-200 transition">
+    Subscribe
+  </button>
+</Link>
         </div>
       </section>
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+

@@ -138,33 +138,34 @@ const Footer = () => {
             <ul className="space-y-2">
   
               <li>
-                <Link to="/Artificial-Intelligence&Machine-Learning" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
-                  Artificial Intelligence and Machine Learning
+                <Link to="/residential-properties" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
+                  Residential Properties
+
                 </Link>
               </li>
               <li>
-                <Link to="/web-development" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
-                  Web Development
+                <Link to="/commercial-spaces" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
+                  Commercial Spaces
                 </Link>
               </li>
               <li>
-                <Link to="/DataScience&Analytics" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
-                  Data Science and Analytics
+                <Link to="/property-management" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
+                  Property Management
                 </Link>
               </li>
               <li>
-                <Link to="/blockchaincryptocurrency" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
-                  Blockchain and Cryptocurrency
+                <Link to="/real-estate-investments" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
+                 Real Estate Investments
                 </Link>
               </li>
               <li>
-                <Link to="/Cybersecurity&Ethical-Hacking" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
-                  Cybersecurity and Ethical Hacking
+                <Link to="/interior-renovation" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
+                 Interior & Renovation Services
                 </Link>
               </li>
               <li>
-                <Link to="/CloudComputing&DevOps" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
-                  Cloud Computing and DevOps
+                <Link to="/PalmGrove" className={`${textSub} hover:text-blue-400 transition-colors duration-200`}>
+                  Palm Grove Villas
                 </Link>
               </li>
             </ul>
